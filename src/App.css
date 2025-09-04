@@ -1,0 +1,117 @@
+body {
+  background: linear-gradient(120deg, #f4f4f9 0%, #e4eafc 100%);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.main-sections {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+}
+
+.section {
+  width: 320px;
+  min-height: 440px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(32,40,64,.07), 0 1.5px 6px rgba(32,40,64,.03);
+  padding: 18px 10px 24px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.player-card {
+  background: #f7f9fc;
+  box-shadow: 0 1px 8px rgba(40,52,85,.09);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.player-card:hover {
+  box-shadow: 0 4px 16px rgba(50,80,170,.11);
+}
+
+.profile-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 14px;
+  border: 2px solid #94a3b8;
+  box-shadow: 0 4px 16px rgba(42,54,97,0.07);
+}
+
+.player-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.player-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: #253159;
+}
+
+.player-role {
+  font-size: 0.93rem;
+  color: #667cad;
+  background: #e0e7ff;
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+
+.plus-btn {
+  background: #3155ff;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: background 0.2s;
+}
+
+.plus-btn:hover {
+  background: #1d35b8;
+}
+
+.remove-btn {
+  background: #dc2626;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: background 0.2s;
+}
+
+.remove-btn:hover {
+  background: #b91c1c;
+}
