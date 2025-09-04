@@ -1,7 +1,7 @@
 // import { useState } from 'react'
 import PlayerCard from './components/PlayerCard'
 import './App.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const initialPlayers = [
   {
@@ -88,32 +88,38 @@ const initialPlayers = [
 // Sample player data
 
 function App() {
-  // TODO: Practice React - implement these useState hooks
   const [availablePlayers, setAvailablePlayers] = useState(initialPlayers);
   const [chosenPlayers, setChosenPlayers] = useState([]);
   const [noOfBatsmen, setNoOfBatsmen] = useState(0);
   const [noOfBowler, setNoOfBowler] = useState(0);
   const [noOfAllRounder, setNoOfAllRounder] = useState(0);
 
-  // TODO: Practice React - implement this function
+  const roleLimits = {
+    'Batsmen': 4,
+    'Bowler': 4,
+    'All rounder': 3
+  };
+
+  useEffect(() => {
+    const batsmenCount = chosenPlayers.filter(p => p.role === 'Batsmen').length;
+    const bowlerCount = chosenPlayers.filter(p => p.role === 'Bowler').length;
+    const allRounderCount = chosenPlayers.filter(p => p.role === 'All rounder').length;
+    
+    setNoOfBatsmen(batsmenCount);
+    setNoOfBowler(bowlerCount);
+    setNoOfAllRounder(allRounderCount);
+  }, [chosenPlayers]); 
+
   const handleAddPlayer = (player) => {
     console.log('Add player:', player);
-    if (player.role === 'Batsmen') {
-      if (noOfBatsmen === 4) {
-        return alert("More than 4 batsmen can not be selected")
-      }
-      setNoOfBatsmen(noOfBatsmen + 1);
-    } else if (player.role === 'Bowler') {
-      if (noOfBowler === 4) {
-        return alert("More than 4 bowlers can not be selected")
-      }
-      setNoOfBowler(noOfBowler + 1);
-    } else if (player.role === 'All rounder') {
-      if (noOfAllRounder === 3) {
-        return alert("More than 3 allrounders can not be selected")
-      }
-      setNoOfAllRounder(noOfAllRounder + 1);
-    } 
+
+    const currentCount = chosenPlayers.filter(p => p.role === player.role).length;
+    const limit = roleLimits[player.role];
+    
+    if (currentCount >= limit) {
+      alert(`More than ${limit} ${player.role.toLowerCase()}s cannot be selected`);
+      return;
+    }
     setAvailablePlayers((prevPlayers) => prevPlayers.filter((p) => p.id !== player.id));
     setChosenPlayers((prevPlayers) => [...prevPlayers, player]);
   };
